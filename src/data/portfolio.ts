@@ -29,7 +29,11 @@ export const education: readonly EducationEntry[] = [
 ];
 
 export const sections = {
-  projects: { id: 'projects', title: 'Projects' },
+  projects: {
+    id: 'projects',
+    title: 'Projects',
+    displayTitle: 'Selected Work',
+  },
   experience: { id: 'experience', title: 'Experience' },
   education: { id: 'education', title: 'Education' },
   skills: { id: 'skills', title: 'Skills' },

@@ -1,6 +1,6 @@
 # Nihat Masimli’s software engineering portfolio
 
-The single-page portfolio introduces Nihat and his professional interests alongside a locally drawn torus knot. Sticky navigation links to all five sections. Education retains its academic summary, and Projects, Experience, Skills and Contact have headings ready for future content.
+The single-page portfolio introduces Nihat and his professional interests alongside a locally drawn torus knot. Selected Work features three technical case studies, including a screenshot gallery for Viamora. Sticky navigation links to all five sections.
 
 ## Local development
 
@@ -32,8 +32,9 @@ src/
   main.tsx             React entry, Motion configuration and global stylesheet
   App.tsx              Section order and page layout
   components/          Shared presentation, including PortfolioSection
-  sections/            Hero and Education section components
+  sections/            Hero, Selected Work and Education
   data/portfolio.ts    Profile, education entries and section headings
+  data/projects.ts     Case studies, diagram labels and reviewed gallery assets
   types/portfolio.ts   Portfolio content contracts
   styles/global.css    Tailwind integration, theme tokens and base styles
   assets/              Local images and other bundled assets
@@ -41,7 +42,11 @@ src/
   utils/               Shared pure functions as needed
 ```
 
-Edit `src/data/portfolio.ts` to update portfolio content. The four heading-only sections use `PortfolioSection` directly in `App.tsx`. Give a section its own component when it gains a distinct layout.
+Edit `src/data/portfolio.ts` to update the profile and navigation. Experience, Skills and Contact use `PortfolioSection` directly in `App.tsx`.
+
+Case studies live in `src/data/projects.ts`. To add a screenshot, place a reviewed WebP in `src/assets/projects/<project-id>/`, import it, and add its dimensions, screen title and caption to the project's `images` list. The gallery appears automatically. Cards use the first image as their cover unless a smaller cover is supplied.
+
+Viamora uses one overview page from each of eight PDF captures. The raster exports omit print metadata and mask account and travel details. The original PDFs are ignored by Git and excluded from the build.
 
 ## Themes and hosting paths
 

@@ -15,4 +15,5 @@ export interface EducationEntry {
 export interface SectionHeading {
   id: string;
   title: string;
+  displayTitle?: string;
 }

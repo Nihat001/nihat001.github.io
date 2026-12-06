@@ -16,7 +16,7 @@ export function PortfolioSection({ heading, children }: PortfolioSectionProps) {
       tabIndex={-1}
       className="portfolio-section"
     >
-      <h2 id={headingId}>{heading.title}</h2>
+      <h2 id={headingId}>{heading.displayTitle ?? heading.title}</h2>
       {children}
     </section>
   );

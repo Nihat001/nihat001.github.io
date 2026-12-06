@@ -4,6 +4,7 @@ import { useTheme } from './hooks/useTheme';
 import { sections } from './data/portfolio';
 import { Education } from './sections/Education';
 import { Hero } from './sections/Hero';
+import { SelectedWork } from './sections/SelectedWork';
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
@@ -13,7 +14,7 @@ export function App() {
       <main id="main" tabIndex={-1}>
         <Hero theme={theme} />
         <div className="section-list container">
-          <PortfolioSection heading={sections.projects} />
+          <SelectedWork />
           <PortfolioSection heading={sections.experience} />
           <Education />
           <PortfolioSection heading={sections.skills} />

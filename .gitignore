@@ -1,3 +1,6 @@
+# The original print captures contain private fields. Publish the reviewed WebPs.
+/src/assets/projects/viamora/*.pdf
+
 # Logs
 logs
 *.log
