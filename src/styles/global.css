@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#fafafa, #171717);
+  --text: light-dark(#202020, #f3f3f3);
+  --muted: light-dark(#505050, #b6b6b6);
+  --divider: light-dark(#d4d4d4, #474747);
+  --focus: light-dark(#174fa3, #a4c7ff);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-content: var(--text);
+  --color-muted: var(--muted);
+  --color-divider: var(--divider);
+  --color-focus: var(--focus);
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-content;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
