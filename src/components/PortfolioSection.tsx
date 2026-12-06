@@ -13,11 +13,10 @@ export function PortfolioSection({ heading, children }: PortfolioSectionProps) {
     <section
       id={heading.id}
       aria-labelledby={headingId}
-      className="space-y-3 border-t border-divider py-6"
+      tabIndex={-1}
+      className="portfolio-section"
     >
-      <h2 id={headingId} className="text-xl font-semibold">
-        {heading.title}
-      </h2>
+      <h2 id={headingId}>{heading.title}</h2>
       {children}
     </section>
   );

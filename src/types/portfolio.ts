@@ -1,7 +1,10 @@
 export interface Profile {
   name: string;
+  monogram: string;
+  location: string;
+  headline: readonly [string, string];
   introduction: string;
-  interests: readonly string[];
+  social: { github: string; linkedin: string };
 }
 
 export interface EducationEntry {

@@ -1,6 +1,6 @@
 # Nihat Masimli’s software engineering portfolio
 
-Stage 1 is a single-page foundation for Nihat’s portfolio. Hero and Education present his academic background and professional interests. Projects, Experience, Skills and Contact have section headings ready for future content.
+The single-page portfolio introduces Nihat and his professional interests alongside a locally drawn torus knot. Sticky navigation links to all five sections. Education retains its academic summary, and Projects, Experience, Skills and Contact have headings ready for future content.
 
 ## Local development
 
@@ -24,7 +24,7 @@ Open the local address printed by Vite. Run commands from the repository root.
 
 ## Stack and structure
 
-React and TypeScript provide the application, Vite builds it, and Tailwind CSS runs through its Vite plugin. Motion supplies the shared reduced-motion setting for future animations. Education uses a Lucide React icon.
+React and TypeScript provide the application, Vite builds it, and Tailwind CSS runs through its Vite plugin. Motion handles the hero entrance and honors reduced motion. Icons come from Lucide React. DM Sans and Instrument Serif are served locally. Their licenses in `public/licenses/` are included in the production build.
 
 ```text
 index.html             HTML entry and page title
@@ -37,7 +37,7 @@ src/
   types/portfolio.ts   Portfolio content contracts
   styles/global.css    Tailwind integration, theme tokens and base styles
   assets/              Local images and other bundled assets
-  hooks/               Shared React hooks as needed
+  hooks/               Active section tracking and color theme preference
   utils/               Shared pure functions as needed
 ```
 
@@ -45,7 +45,7 @@ Edit `src/data/portfolio.ts` to update portfolio content. The four heading-only 
 
 ## Themes and hosting paths
 
-The neutral palette follows the system color preference. Set `data-theme="light"` or `data-theme="dark"` on the HTML element to preview an explicit theme. Tailwind utilities such as `text-muted` and `border-divider` read the same semantic tokens.
+The palette follows the system color preference on first visit. The header switch saves an explicit choice under `portfolio-theme` in local storage. The document head applies the saved theme before rendering. CSS and Tailwind utilities such as `text-muted` and `border-divider` share semantic tokens.
 
 Vite uses a relative base of `./`. The same build can be served at a GitHub Pages project path such as `/portfolio-v2/` or at a domain root. Import assets from `src/assets/` so Vite rewrites their URLs for the build. Section fragments such as `#education` stay relative to the current page.
 

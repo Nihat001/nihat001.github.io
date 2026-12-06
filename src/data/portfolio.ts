@@ -6,13 +6,15 @@ import type {
 
 export const profile: Profile = {
   name: 'Nihat Masimli',
-  introduction: 'Computer Science MSc student at the University of Kassel.',
-  interests: [
-    'software engineering',
-    'backend development',
-    'DevOps',
-    'cloud technologies',
-  ],
+  monogram: 'NM',
+  location: 'Kassel, Germany',
+  headline: ['Building software.', 'Exploring systems.'],
+  introduction:
+    'I’m pursuing an MSc in Computer Science at the University of Kassel after my BSc at Eötvös Loránd University. My interests span software engineering, backend development, DevOps, and cloud infrastructure.',
+  social: {
+    github: 'https://github.com/Nihat001',
+    linkedin: 'https://www.linkedin.com/in/nihat-masimli/',
+  },
 };
 
 export const education: readonly EducationEntry[] = [
@@ -20,7 +22,10 @@ export const education: readonly EducationEntry[] = [
     degree: 'MSc in Computer Science (in progress)',
     institution: 'University of Kassel',
   },
-  { degree: 'BSc', institution: 'Eötvös Loránd University' },
+  {
+    degree: 'BSc in Computer Science',
+    institution: 'Eötvös Loránd University',
+  },
 ];
 
 export const sections = {
