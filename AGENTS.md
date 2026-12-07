@@ -12,7 +12,7 @@
 - Use functional React components, named exports, type-only imports and strict TypeScript. Prefer props or local state for interactions.
 - Use npm and keep `package-lock.json` in sync with `package.json`. Check existing React, Tailwind, Motion and Lucide capabilities before adding a dependency.
 - Use the repository’s Prettier and ESLint settings. Run `npm run format:check`, `npm run lint` and `npm run build` to verify a change. The build includes the browser and tooling type checks.
-- Import local media using relative module paths. Preserve Vite’s relative base. For a file served directly from a future `public/` directory, prefix its runtime URL with `import.meta.env.BASE_URL`.
+- Import media using relative module paths. The production Pages build uses the domain root. Local review builds use a relative base. For public files referenced at runtime, prefix the URL with `import.meta.env.BASE_URL`.
 
 ## Design principles
 
