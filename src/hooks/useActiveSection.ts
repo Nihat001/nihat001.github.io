@@ -19,6 +19,14 @@ export function useActiveSection() {
           current = section.id;
         }
       }
+      // Short final sections can reach the end of the page before reaching the header.
+      if (
+        window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >=
+          document.documentElement.scrollHeight - 1
+      ) {
+        current = targets.at(-1)?.id ?? current;
+      }
       setActive(current);
     }
     function schedule() {

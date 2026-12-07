@@ -1,20 +1,20 @@
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Github,
-  Linkedin,
-  MapPin,
-} from 'lucide-react';
+import { ArrowDown, ArrowRight, MapPin } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import * as m from 'motion/react-m';
 import { KnotStudy } from '../components/KnotStudy';
+import { SocialLinks } from '../components/SocialLinks';
+import { DownloadCV } from '../components/DownloadCV';
 import { profile, sections } from '../data/portfolio';
 
 export function Hero({ theme }: { theme: 'light' | 'dark' }) {
   const reduced = useReducedMotion();
   return (
-    <section id="hero" aria-labelledby="headline" className="hero container">
+    <section
+      id="hero"
+      tabIndex={-1}
+      aria-labelledby="headline"
+      className="hero container"
+    >
       <m.div
         className="hero-copy"
         initial={reduced ? false : { opacity: 0, y: 8 }}
@@ -42,6 +42,7 @@ export function Hero({ theme }: { theme: 'light' | 'dark' }) {
           >
             Contact Me <ArrowRight />
           </a>
+          <DownloadCV />
         </div>
       </m.div>
       <m.div
@@ -57,18 +58,7 @@ export function Hero({ theme }: { theme: 'light' | 'dark' }) {
           <MapPin aria-hidden="true" />
           {profile.location}
         </span>
-        <div className="socials">
-          <a href={profile.social.github}>
-            <Github />
-            GitHub
-            <ArrowUpRight />
-          </a>
-          <a href={profile.social.linkedin}>
-            <Linkedin />
-            LinkedIn
-            <ArrowUpRight />
-          </a>
-        </div>
+        <SocialLinks />
       </div>
     </section>
   );

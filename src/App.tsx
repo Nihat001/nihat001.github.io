@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { ProjectDetail } from './components/ProjectDetail';
-import { PortfolioSection } from './components/PortfolioSection';
+import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { useTheme } from './hooks/useTheme';
-import { sections } from './data/portfolio';
+import { Contact } from './sections/Contact';
 import { Education } from './sections/Education';
 import { Hero } from './sections/Hero';
 import { SelectedWork } from './sections/SelectedWork';
@@ -11,6 +11,7 @@ import { Experience } from './sections/Experience';
 import { Skills } from './sections/Skills';
 import type { Project } from './types/project';
 import './styles/background.css';
+import './styles/contact.css';
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
@@ -25,9 +26,10 @@ export function App() {
           <Experience />
           <Education onOpen={setSelectedProject} />
           <Skills onOpen={setSelectedProject} />
-          <PortfolioSection heading={sections.contact} />
+          <Contact />
         </div>
       </main>
+      <SiteFooter />
       {selectedProject && (
         <ProjectDetail
           project={selectedProject}

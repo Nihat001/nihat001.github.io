@@ -413,9 +413,6 @@
 .portfolio-section > ul {
   margin-top: 1.5rem;
 }
-#contact {
-  min-height: calc(100svh - var(--header-height));
-}
 
 @media (max-width: 51.999rem) {
   :root {

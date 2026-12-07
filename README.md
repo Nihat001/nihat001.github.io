@@ -1,6 +1,6 @@
 # Nihat Masimli’s software engineering portfolio
 
-The single-page portfolio introduces Nihat and his professional interests alongside a locally drawn torus knot. Selected Work features three technical case studies, including a screenshot gallery for Viamora. Sticky navigation links to all five sections.
+The single-page portfolio introduces Nihat and his professional interests alongside a locally drawn torus knot. Selected Work features three technical case studies with screenshot galleries for Viamora and Mini Transport Tycoon. Contact includes public profile links, email, and a copy-address action.
 
 ## Local development
 
@@ -32,7 +32,7 @@ src/
   main.tsx             React entry, Motion configuration and global stylesheet
   App.tsx              Section order and page layout
   components/          Shared presentation, including PortfolioSection
-  sections/            Hero, Selected Work, Experience, Education and Skills
+  sections/            Hero, Selected Work, Experience, Education, Skills and Contact
   data/portfolio.ts    Profile, experience, degrees, credentials, skills and section headings
   data/projects.ts     Case studies, diagram labels and reviewed gallery assets
   types/portfolio.ts   Portfolio content contracts
@@ -47,6 +47,10 @@ Edit `src/data/portfolio.ts` to update the profile, professional and academic ba
 Case studies live in `src/data/projects.ts`. To add a screenshot, place a reviewed WebP in `src/assets/projects/<project-id>/`, import it, and add its dimensions, screen title and caption to the project's `images` list. The gallery appears automatically. Cards use the first image as their cover unless a smaller cover is supplied.
 
 Viamora uses one overview page from each of eight PDF captures. The raster exports omit print metadata and mask account and travel details. The original PDFs are ignored by Git and excluded from the build.
+
+Mini Transport Tycoon uses eight full-resolution WebPs, with a separate cropped cover for the project card. Captions and dimensions are in `src/data/transportScreens.ts`.
+
+To enable both CV downloads, add the reviewed PDF at `src/assets/cv/Nihat-Masimli-CV.pdf` and rebuild. The hero and Contact render the shared download button only when Vite finds that file.
 
 ## Themes and hosting paths
 

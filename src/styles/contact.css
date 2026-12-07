@@ -1,0 +1,128 @@
+#contact > h2 {
+  font-size: clamp(2.4rem, 4.1vw, 3.8rem);
+  letter-spacing: -0.055em;
+}
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  margin-block: 1.6rem 0.5rem;
+}
+.contact-intro > p {
+  max-width: 39ch;
+  font-size: clamp(1.05rem, 1.55vw, 1.38rem);
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+}
+.contact-intro .socials {
+  margin-top: 0.9rem;
+  color: var(--muted);
+}
+.contact-email {
+  padding: clamp(1.1rem, 2.1vw, 2rem);
+  background-color: var(--surface);
+  border: 1px solid var(--divider);
+}
+.email-address {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: baseline;
+  max-width: 100%;
+  margin-top: 0.3rem;
+  font-size: clamp(1.12rem, 2.1vw, 1.9rem);
+  font-weight: 550;
+  letter-spacing: -0.045em;
+  text-decoration: underline;
+  text-underline-offset: 0.21em;
+  text-decoration-color: var(--control-border);
+}
+.email-address span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.email-address svg {
+  width: 0.68em;
+  height: 0.68em;
+  flex: none;
+  color: var(--accent);
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.2rem;
+}
+.contact-actions .secondary-button:hover {
+  background-color: var(--page);
+}
+.copy-status {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.copy-status:not(:empty) {
+  margin-top: 0.75rem;
+}
+.site-footer {
+  border-top: 1px solid var(--divider);
+  color: var(--muted);
+}
+.footer-inner,
+.footer-signature,
+.to-top {
+  display: flex;
+  align-items: center;
+}
+.footer-inner {
+  flex-wrap: wrap;
+  gap: 0.75rem clamp(1.25rem, 4vw, 4rem);
+  padding-block: 1.45rem;
+}
+.footer-signature {
+  margin-right: auto;
+  gap: 0.8rem;
+  font-size: 0.86rem;
+}
+.to-top {
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 550;
+  font-size: 0.86rem;
+}
+.to-top:hover,
+.email-address:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.21em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .email-address,
+  .to-top,
+  .socials a {
+    transition: color 0.16s;
+  }
+  .button {
+    transition:
+      background-color 0.16s,
+      border-color 0.16s;
+  }
+}
+@media (max-width: 43rem) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+  }
+  .footer-signature {
+    grid-column: 1 / -1;
+  }
+  .site-footer .socials {
+    flex-wrap: wrap;
+  }
+}

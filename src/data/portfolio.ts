@@ -12,6 +12,9 @@ export const profile: Profile = {
   name: 'Nihat Masimli',
   monogram: 'NM',
   location: 'Kassel, Germany',
+  email: 'masimlinihat@gmail.com',
+  opportunityStatement:
+    'I’m open to software engineering, backend development, and DevOps opportunities in Germany, including internships and working student roles.',
   headline: ['Building software.', 'Exploring systems.'],
   introduction:
     'I’m pursuing an MSc in Computer Science at the University of Kassel after my BSc at Eötvös Loránd University. My interests span software engineering, backend development, DevOps, and cloud infrastructure.',

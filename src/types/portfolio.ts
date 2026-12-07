@@ -4,6 +4,8 @@ export interface Profile {
   name: string;
   monogram: string;
   location: string;
+  email: string;
+  opportunityStatement: string;
   headline: readonly [string, string];
   introduction: string;
   social: { github: string; linkedin: string };

@@ -1,4 +1,6 @@
 import type { Project, ProjectImage } from '../types/project';
+import transportCover from '../assets/projects/mini-transport-tycoon/gallery/cover.webp';
+import { transportScreens } from './transportScreens';
 import cover from '../assets/projects/viamora/gallery/cover.webp';
 import home from '../assets/projects/viamora/gallery/home.webp';
 import login from '../assets/projects/viamora/gallery/login.webp';
@@ -107,13 +109,14 @@ export const projectCatalog = {
     decision:
       'Vehicle routing uses A* over the four cardinal neighbors. Terrain speed affects traversal cost, and a destination stop is reachable even when its own tile has no road.',
     repository: 'https://github.com/Nihat001/mini-transport-tycoon',
+    cover: transportCover,
     diagram: {
       kind: 'route',
       labels: ['Origin stop', 'Road network', 'Destination'],
       description:
         'A schematic route between two stops follows connected road tiles in right-angle steps.',
     },
-    images: [],
+    images: transportScreens,
   },
   aether: {
     id: 'aether',

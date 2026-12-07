@@ -118,6 +118,20 @@
   border: 1px solid var(--control-border);
   box-shadow: 0.5rem 0.5rem 0 var(--grid);
 }
+.work-card:not(.featured-work) > :is(.project-cover, .project-diagram) {
+  height: clamp(10rem, 16vw, 13rem);
+}
+.work-card:not(.featured-work) > .project-cover {
+  display: block;
+  padding: 0;
+  border-bottom: 1px solid var(--divider);
+}
+.work-card:not(.featured-work) > .project-cover img {
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  box-shadow: none;
+}
 .project-diagram {
   display: grid;
   place-items: center;
