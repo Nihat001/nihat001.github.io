@@ -17,8 +17,8 @@ function viamoraScreen(
   return { src, title, caption, width: 1684, height: 1190 };
 }
 
-export const projects: readonly Project[] = [
-  {
+export const projectCatalog = {
+  viamora: {
     id: 'viamora',
     title: 'Viamora',
     category: 'Bachelor’s thesis',
@@ -88,7 +88,7 @@ export const projects: readonly Project[] = [
       ),
     ],
   },
-  {
+  'mini-transport-tycoon': {
     id: 'mini-transport-tycoon',
     title: 'Mini Transport Tycoon',
     category: 'University team project',
@@ -115,7 +115,7 @@ export const projects: readonly Project[] = [
     },
     images: [],
   },
-  {
+  aether: {
     id: 'aether',
     title: 'Aether',
     category: 'Individual university project',
@@ -142,4 +142,6 @@ export const projects: readonly Project[] = [
     },
     images: [],
   },
-];
+} satisfies Record<string, Project>;
+
+export const projects: readonly Project[] = Object.values(projectCatalog);

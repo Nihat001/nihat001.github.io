@@ -32,8 +32,8 @@ src/
   main.tsx             React entry, Motion configuration and global stylesheet
   App.tsx              Section order and page layout
   components/          Shared presentation, including PortfolioSection
-  sections/            Hero, Selected Work and Education
-  data/portfolio.ts    Profile, education entries and section headings
+  sections/            Hero, Selected Work, Experience, Education and Skills
+  data/portfolio.ts    Profile, experience, degrees, credentials, skills and section headings
   data/projects.ts     Case studies, diagram labels and reviewed gallery assets
   types/portfolio.ts   Portfolio content contracts
   styles/global.css    Tailwind integration, theme tokens and base styles
@@ -42,7 +42,7 @@ src/
   utils/               Shared pure functions as needed
 ```
 
-Edit `src/data/portfolio.ts` to update the profile and navigation. Experience, Skills and Contact use `PortfolioSection` directly in `App.tsx`.
+Edit `src/data/portfolio.ts` to update the profile, professional and academic background, and navigation. Education and Skills reference the same projects and open the same case studies as Selected Work. Add a certification’s optional `credentialUrl` once an individual verification link is available.
 
 Case studies live in `src/data/projects.ts`. To add a screenshot, place a reviewed WebP in `src/assets/projects/<project-id>/`, import it, and add its dimensions, screen title and caption to the project's `images` list. The gallery appears automatically. Cards use the first image as their cover unless a smaller cover is supplied.
 

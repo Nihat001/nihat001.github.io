@@ -197,7 +197,6 @@
   column-gap: clamp(2rem, 4vw, 5rem);
   padding-top: clamp(4rem, 7.5vw, 7.5rem);
 }
-.byline,
 .location,
 .knot-study figcaption {
   font-family: var(--mono);
@@ -207,10 +206,9 @@
   align-items: center;
   gap: 0.75rem;
   color: var(--accent);
-  font-size: 0.76rem;
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
   font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  letter-spacing: -0.035em;
 }
 .byline span {
   width: 1.8rem;

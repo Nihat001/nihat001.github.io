@@ -1,0 +1,233 @@
+.experience-timeline,
+.education-layout,
+.skill-grid {
+  margin-top: clamp(1.5rem, 3vw, 2.75rem);
+}
+.experience-record {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.45fr) minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 3.5rem);
+}
+.record-period,
+.record-meta {
+  color: var(--accent);
+  font: 500 0.81rem/1.6 var(--mono);
+}
+.record-period {
+  position: relative;
+  padding: 0.3rem 0 1rem 1.45rem;
+  border-left: 1px solid var(--divider);
+  margin-left: 0.3rem;
+}
+.record-period::before {
+  content: '';
+  position: absolute;
+  left: -0.3rem;
+  top: 0.7rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.employment h3,
+.degree-record h3 {
+  font-weight: 560;
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+.affiliation {
+  margin-top: 0.55rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.affiliation span,
+.role-description,
+.thesis-reference,
+.study-areas,
+.skill-group li > span {
+  color: var(--muted);
+}
+.role-description {
+  max-width: 52ch;
+  margin-top: 1rem;
+  line-height: 1.7;
+}
+.environment {
+  align-self: start;
+  display: grid;
+  gap: 0.65rem;
+  border-left: 1px solid var(--divider);
+  padding-inline-start: clamp(1rem, 2.2vw, 2rem);
+}
+.environment dt {
+  color: var(--muted);
+  font: 0.71rem/1.6 var(--mono);
+}
+.environment dd {
+  font-size: 0.95rem;
+}
+.education-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 6rem);
+}
+.degree-record + .degree-record {
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--divider);
+}
+.degree-record h3 {
+  margin-top: 0.45rem;
+}
+.degree-detail {
+  margin-top: 1.15rem;
+}
+.degree-detail h4,
+.academic-credentials > h3 {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.study-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin-top: 0.45rem;
+  padding-left: 1.1rem;
+  font-size: 0.91rem;
+  list-style: disc;
+}
+.study-areas li::marker {
+  color: var(--accent);
+}
+.thesis-reference {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+}
+.academic-credentials {
+  padding: clamp(1.25rem, 2.6vw, 2.25rem);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+}
+.academic-credentials > h3 {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--divider);
+}
+.credential {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding-top: 1.25rem;
+}
+.credential > svg {
+  flex: none;
+  color: var(--accent);
+}
+.credential h4 {
+  margin-top: 0.4rem;
+  font-size: clamp(1.12rem, 1.5vw, 1.4rem);
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  font-weight: 550;
+}
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 5rem);
+}
+.skill-group {
+  padding: 1.3rem 0;
+  border-top: 1px solid var(--divider);
+}
+.skill-group h3 {
+  margin-bottom: 0.65rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  font-weight: 570;
+}
+.skill-group li {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.85rem;
+  line-height: 1.5;
+  font-size: 0.94rem;
+}
+.case-reference {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2rem;
+  color: var(--accent);
+  font-size: 0.83rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 0.21em;
+  text-decoration-color: var(--control-border);
+}
+.case-reference:hover {
+  color: var(--text);
+}
+@media (max-width: 52rem) {
+  .experience-record {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 0.7rem 2rem;
+  }
+  .experience-timeline {
+    border-left: 1px solid var(--divider);
+    margin-left: 0.3rem;
+    padding-left: 1.3rem;
+  }
+  .record-period {
+    grid-column: 1/-1;
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+  .record-period::before {
+    left: -1.6rem;
+    top: 0.38rem;
+  }
+  .education-layout {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .skill-grid {
+    column-gap: 1.65rem;
+  }
+  .skill-group li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 0.75rem;
+    align-items: baseline;
+    padding-block: 0.2rem;
+  }
+}
+@media (max-width: 40rem) {
+  .experience-record,
+  .education-layout,
+  .skill-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .environment {
+    margin-top: 0.55rem;
+    padding: 0.9rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--divider);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  .skill-group {
+    padding-block: 1rem;
+  }
+  .case-reference {
+    min-height: 2.75rem;
+  }
+}
