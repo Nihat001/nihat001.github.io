@@ -1,63 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Orbit } from 'lucide-react';
 
-type Point = { x: number; y: number; z: number };
-const tau = Math.PI * 2;
-
-// Wrap a circular tube around a (2, 3) torus knot, then project it orthographically.
-function meshPoint(u: number, v: number): Point {
-  const c = Math.cos(2 * u),
-    s = Math.sin(2 * u);
-  const a = Math.cos(3 * u),
-    b = Math.sin(3 * u);
-  const radius = 1.24 + 0.65 * a;
-  const tx = -1.95 * b * c - 2 * radius * s;
-  const ty = -1.95 * b * s + 2 * radius * c;
-  const tz = 1.95 * a;
-  const length = Math.hypot(tx, ty, tz);
-  const nx = a * c,
-    ny = a * s,
-    nz = b;
-  const across = 0.38 * Math.cos(v),
-    around = (0.38 * Math.sin(v)) / length;
-  const x = radius * c + across * nx + around * (ty * nz - tz * ny);
-  const y = radius * s + across * ny + around * (tz * nx - tx * nz);
-  const z = 0.65 * b + across * nz + around * (tx * ny - ty * nx);
-  const height = y * Math.cos(0.82) - z * Math.sin(0.82);
-  return {
-    x: x * Math.cos(0.34) - height * Math.sin(0.34),
-    y: x * Math.sin(0.34) + height * Math.cos(0.34),
-    z: y * Math.sin(0.82) + z * Math.cos(0.82),
-  };
-}
-
-function createMesh() {
-  const rings = 132,
-    sides = 18;
-  const faces = [];
-  for (let i = 0; i < rings; i++) {
-    for (let j = 0; j < sides; j++) {
-      const points = [
-        meshPoint((tau * i) / rings, (tau * j) / sides),
-        meshPoint((tau * (i + 1)) / rings, (tau * j) / sides),
-        meshPoint((tau * (i + 1)) / rings, (tau * (j + 1)) / sides),
-        meshPoint((tau * i) / rings, (tau * (j + 1)) / sides),
-      ];
-      const depth = points.reduce((sum, point) => sum + point.z, 0) / 4;
-      faces.push({ points, depth });
-    }
-  }
-  return faces.sort((left, right) => left.depth - right.depth);
-}
-
-const mesh = createMesh();
-const vertices = mesh.flatMap(({ points }) => points);
-const bounds = {
-  left: Math.min(...vertices.map((p) => p.x)),
-  right: Math.max(...vertices.map((p) => p.x)),
-  top: Math.max(...vertices.map((p) => p.y)),
-  bottom: Math.min(...vertices.map((p) => p.y)),
-};
+import { drawKnot, type KnotFrame } from '../utils/drawKnot';
 
 export function KnotStudy({ theme }: { theme: 'light' | 'dark' }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -67,44 +11,92 @@ export function KnotStudy({ theme }: { theme: 'light' | 'dark' }) {
     if (!surface) return;
     const ctx = surface.getContext('2d');
     if (!ctx) return;
+    let visible = false;
+    let disposed = false;
+    let worker: Worker | undefined;
+    let useWorker =
+      typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined';
+    let busy = false;
+    let paintedWidth = 0;
+    let paintedHeight = 0;
+
+    function fallback() {
+      worker?.terminate();
+      worker = undefined;
+      useWorker = false;
+      busy = false;
+      draw();
+    }
+
     function draw() {
-      if (!surface || !ctx) return;
+      if (!visible || document.hidden || disposed || busy || !surface || !ctx)
+        return;
       const { width, height } = surface.getBoundingClientRect();
       if (!width || !height) return;
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      surface.width = Math.round(width * ratio);
-      surface.height = Math.round(height * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const scale = Math.min(
-        (width * 0.82) / (bounds.right - bounds.left),
-        (height * 0.82) / (bounds.top - bounds.bottom),
-      );
-      ctx.translate(
-        width / 2 - ((bounds.right + bounds.left) * scale) / 2,
-        height / 2 + ((bounds.top + bounds.bottom) * scale) / 2,
-      );
+      const w = Math.round(width * ratio),
+        h = Math.round(height * ratio);
+      if (w === paintedWidth && h === paintedHeight) return;
       const colors = getComputedStyle(surface);
-      ctx.fillStyle = colors.borderTopColor;
-      ctx.strokeStyle = colors.color;
-      ctx.lineWidth = Math.max(0.6, scale * 0.0085);
-      ctx.lineJoin = 'round';
-      for (const { points, depth } of mesh) {
-        ctx.beginPath();
-        points.forEach(({ x, y }, index) => {
-          if (index === 0) ctx.moveTo(x * scale, -y * scale);
-          else ctx.lineTo(x * scale, -y * scale);
-        });
-        ctx.closePath();
-        ctx.globalAlpha = 1;
-        ctx.fill();
-        ctx.globalAlpha = Math.min(1, Math.max(0.26, 0.62 + depth * 0.24));
-        ctx.stroke();
+      const frame: KnotFrame = {
+        width,
+        height,
+        ratio,
+        fill: colors.borderTopColor,
+        stroke: colors.color,
+      };
+      if (!useWorker) {
+        drawKnot(ctx, frame);
+        paintedWidth = w;
+        paintedHeight = h;
+        return;
+      }
+      try {
+        if (!worker) {
+          worker = new Worker(
+            new URL('../workers/knot.worker.ts', import.meta.url),
+            { type: 'module' },
+          );
+          worker.onerror = (event) => {
+            event.preventDefault();
+            fallback();
+          };
+          worker.onmessage = ({ data }: MessageEvent<ImageBitmap | null>) => {
+            if (!data) {
+              fallback();
+              return;
+            }
+            if (!disposed && visible && !document.hidden) {
+              surface!.width = paintedWidth = data.width;
+              surface!.height = paintedHeight = data.height;
+              ctx!.drawImage(data, 0, 0);
+            }
+            data.close();
+            busy = false;
+            draw(); // If resized during rendering, request only the latest size.
+          };
+        }
+        busy = true;
+        worker.postMessage(frame);
+      } catch {
+        fallback();
       }
     }
-    draw();
     const observer = new ResizeObserver(draw);
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? false;
+      draw();
+    });
     observer.observe(surface);
-    return () => observer.disconnect();
+    visibility.observe(surface);
+    document.addEventListener('visibilitychange', draw);
+    return () => {
+      disposed = true;
+      worker?.terminate();
+      observer.disconnect();
+      visibility.disconnect();
+      document.removeEventListener('visibilitychange', draw);
+    };
   }, [theme]);
 
   return (

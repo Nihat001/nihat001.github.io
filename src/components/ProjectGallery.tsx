@@ -95,7 +95,12 @@ export function ProjectGallery({
           decoding="async"
           loading="lazy"
         />
-        <figcaption aria-live="polite">{image.caption}</figcaption>
+        <figcaption aria-live="polite" aria-atomic="true">
+          <span className="sr-only">
+            Screenshot {index + 1} of {images.length}.{' '}
+          </span>
+          {image.caption}
+        </figcaption>
       </figure>
       {enlarged && (
         <ProjectDialog
@@ -133,7 +138,12 @@ export function ProjectGallery({
                 height={image.height}
               />
             </div>
-            <p aria-live="polite">{image.caption}</p>
+            <p aria-live="polite" aria-atomic="true">
+              <span className="sr-only">
+                Screenshot {index + 1} of {images.length}.{' '}
+              </span>
+              {image.caption}
+            </p>
           </div>
         </ProjectDialog>
       )}

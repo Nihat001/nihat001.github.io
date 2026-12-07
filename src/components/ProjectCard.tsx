@@ -1,6 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { useReducedMotion } from 'motion/react';
-import * as m from 'motion/react-m';
+import { useEntrance } from '../hooks/useEntrance';
 import type { Project } from '../types/project';
 import { ProjectDiagram } from './ProjectDiagram';
 
@@ -11,15 +10,12 @@ interface Props {
 }
 
 export function ProjectCard({ project, featured, onOpen }: Props) {
-  const reduced = useReducedMotion();
+  const entrance = useEntrance<HTMLElement>();
   const cover = project.cover ?? project.images[0]?.src;
   return (
-    <m.article
+    <article
       className={featured ? 'work-card featured-work' : 'work-card'}
-      initial={reduced ? false : { y: 7 }}
-      whileInView={{ y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.3 }}
+      ref={entrance}
     >
       {cover ? (
         <div className="project-cover">
@@ -44,11 +40,11 @@ export function ProjectCard({ project, featured, onOpen }: Props) {
           className="case-trigger"
           onClick={onOpen}
           aria-haspopup="dialog"
-          aria-label={`Read the ${project.title} case study`}
+          aria-label={`Read case study: ${project.title}`}
         >
           Read case study <ArrowUpRight size={17} />
         </button>
       </div>
-    </m.article>
+    </article>
   );
 }

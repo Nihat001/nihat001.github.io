@@ -29,17 +29,19 @@ React and TypeScript provide the application, Vite builds it, and Tailwind CSS r
 ```text
 index.html             HTML entry and page title
 src/
-  main.tsx             React entry, Motion configuration and global stylesheet
+  main.tsx             React entry and global stylesheet
   App.tsx              Section order and page layout
   components/          Shared presentation, including PortfolioSection
   sections/            Hero, Selected Work, Experience, Education, Skills and Contact
   data/portfolio.ts    Profile, experience, degrees, credentials, skills and section headings
+  data/identity.ts     Name, social links and institutions shared with the HTML metadata
   data/projects.ts     Case studies, diagram labels and reviewed gallery assets
   types/portfolio.ts   Portfolio content contracts
   styles/global.css    Tailwind integration, theme tokens and base styles
   assets/              Local images and other bundled assets
-  hooks/               Active section tracking and color theme preference
-  utils/               Shared pure functions as needed
+  hooks/               Active section tracking, theme preference and visible entrances
+  workers/             On-demand canvas rendering for the hero
+  utils/drawKnot.ts    Shared torus geometry and drawing routine
 ```
 
 Edit `src/data/portfolio.ts` to update the profile, professional and academic background, and navigation. Education and Skills reference the same projects and open the same case studies as Selected Work. Add a certification’s optional `credentialUrl` once an individual verification link is available.
@@ -58,4 +60,10 @@ The palette follows the system color preference on first visit. The header switc
 
 Vite uses a relative base of `./`. The same build can be served at a GitHub Pages project path such as `/portfolio-v2/` or at a domain root. Import assets from `src/assets/` so Vite rewrites their URLs for the build. Section fragments such as `#education` stay relative to the current page.
 
-See [AGENTS.md](AGENTS.md) for contributor guidance.
+## Search and sharing
+
+Ordinary local builds include a `noindex,follow` directive. They omit the canonical link, Open Graph page URL and sitemap so that a preview can coexist with the current portfolio. Crawlers may fetch the page to read its indexing directive.
+
+For an approved production build, set `SITE_URL` to the final, absolute HTTPS home directory in the build environment (or in an ignored `.env.production.local`). Include the project path for GitHub Pages. Run `npm run build` again. The build writes the canonical link, absolute sharing URLs, Person JSON-LD, an indexable robots directive and a single-page sitemap. The Open Graph preview and NM favicon live in `public/`.
+
+Only the origin-root `/robots.txt` controls crawlers. On project hosting the generated project-level file can be served alongside the site, and the sitemap can be submitted directly or referenced by the owner of the origin-root file. See [Stage 6 audit](docs/stage-6-audit.md) for local measurements and verification scope, and [AGENTS.md](AGENTS.md) for contributor guidance.

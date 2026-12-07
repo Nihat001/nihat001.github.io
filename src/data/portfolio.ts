@@ -7,27 +7,22 @@ import type {
   SkillCategory,
 } from '../types/portfolio';
 import { projectCatalog } from './projects';
+import { identity, universities } from './identity';
 
 export const profile: Profile = {
-  name: 'Nihat Masimli',
-  monogram: 'NM',
-  location: 'Kassel, Germany',
+  ...identity,
   email: 'masimlinihat@gmail.com',
   opportunityStatement:
     'I’m open to software engineering, backend development, and DevOps opportunities in Germany, including internships and working student roles.',
   headline: ['Building software.', 'Exploring systems.'],
   introduction:
     'I’m pursuing an MSc in Computer Science at the University of Kassel after my BSc at Eötvös Loránd University. My interests span software engineering, backend development, DevOps, and cloud infrastructure.',
-  social: {
-    github: 'https://github.com/Nihat001',
-    linkedin: 'https://www.linkedin.com/in/nihat-masimli/',
-  },
 };
 
 export const education: readonly EducationEntry[] = [
   {
     degree: 'MSc Computer Science',
-    institution: 'University of Kassel',
+    institution: universities.current,
     location: 'Germany',
     period: '2026–Present',
     currentStudies: [
@@ -39,7 +34,7 @@ export const education: readonly EducationEntry[] = [
   },
   {
     degree: 'BSc Computer Science',
-    institution: 'Eötvös Loránd University (ELTE)',
+    institution: universities.completed,
     location: 'Budapest, Hungary',
     period: 'Completed in 2026',
     thesis: projectCatalog.viamora,

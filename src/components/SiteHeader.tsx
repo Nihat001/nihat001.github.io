@@ -8,6 +8,18 @@ interface HeaderProps {
   toggleTheme: () => void;
 }
 
+function ThemeButton({ theme, toggleTheme }: HeaderProps) {
+  return (
+    <button
+      className="icon-button"
+      onClick={toggleTheme}
+      aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+    >
+      {theme === 'dark' ? <Sun /> : <Moon />}
+    </button>
+  );
+}
+
 export function SiteHeader({ theme, toggleTheme }: HeaderProps) {
   const active = useActiveSection();
   const [open, setOpen] = useState(false);
@@ -49,25 +61,15 @@ export function SiteHeader({ theme, toggleTheme }: HeaderProps) {
         Skip to content
       </a>
       <div className="container header-inner">
-        <a
-          className="brand"
-          href="#hero"
-          aria-label={`${profile.name}, home`}
-          onClick={() => setOpen(false)}
-        >
-          <span className="monogram" aria-hidden="true">
-            {profile.monogram}
+        <a className="brand" href="#hero" onClick={() => setOpen(false)}>
+          <span className="monogram">{profile.monogram}</span>
+          <span>
+            {profile.name}
+            <span className="sr-only">, home</span>
           </span>
-          <span>{profile.name}</span>
         </a>
-        <div className="header-controls">
-          <button
-            className="icon-button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-          >
-            {theme === 'dark' ? <Sun /> : <Moon />}
-          </button>
+        <div className="header-controls mobile-controls">
+          <ThemeButton theme={theme} toggleTheme={toggleTheme} />
           <button
             className="icon-button menu-button"
             ref={toggle}
@@ -101,6 +103,9 @@ export function SiteHeader({ theme, toggleTheme }: HeaderProps) {
             </a>
           ))}
         </nav>
+        <div className="header-controls desktop-controls">
+          <ThemeButton theme={theme} toggleTheme={toggleTheme} />
+        </div>
       </div>
     </header>
   );

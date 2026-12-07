@@ -1,13 +1,12 @@
 import { ArrowDown, ArrowRight, MapPin } from 'lucide-react';
-import { useReducedMotion } from 'motion/react';
-import * as m from 'motion/react-m';
+import { useEntrance } from '../hooks/useEntrance';
 import { KnotStudy } from '../components/KnotStudy';
 import { SocialLinks } from '../components/SocialLinks';
 import { DownloadCV } from '../components/DownloadCV';
 import { profile, sections } from '../data/portfolio';
 
 export function Hero({ theme }: { theme: 'light' | 'dark' }) {
-  const reduced = useReducedMotion();
+  const entrance = useEntrance<HTMLDivElement>();
   return (
     <section
       id="hero"
@@ -15,12 +14,7 @@ export function Hero({ theme }: { theme: 'light' | 'dark' }) {
       aria-labelledby="headline"
       className="hero container"
     >
-      <m.div
-        className="hero-copy"
-        initial={reduced ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.38 }}
-      >
+      <div className="hero-copy" ref={entrance}>
         <p className="byline">
           <span aria-hidden="true" />
           {profile.name}
@@ -44,15 +38,10 @@ export function Hero({ theme }: { theme: 'light' | 'dark' }) {
           </a>
           <DownloadCV />
         </div>
-      </m.div>
-      <m.div
-        className="hero-art"
-        initial={reduced ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.45 }}
-      >
+      </div>
+      <div className="hero-art">
         <KnotStudy theme={theme} />
-      </m.div>
+      </div>
       <div className="hero-meta">
         <span className="location">
           <MapPin aria-hidden="true" />
