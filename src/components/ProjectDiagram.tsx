@@ -1,6 +1,28 @@
 import type { ProjectDiagram as Diagram } from '../types/project';
+import { ArrowRight } from 'lucide-react';
 
 export function ProjectDiagram({ diagram }: { diagram: Diagram }) {
+  if (diagram.kind === 'architecture') {
+    return (
+      <figure className="architecture-map">
+        <figcaption>Planner request paths</figcaption>
+        <p className="architecture-entry">
+          {diagram.entry}
+          <ArrowRight size={17} aria-hidden="true" />
+          <span className="sr-only">calls</span>
+          {diagram.gateway}
+        </p>
+        <dl>
+          {diagram.paths.map(({ label, detail }) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </figure>
+    );
+  }
   const route = diagram.kind === 'route';
   return (
     <figure className="project-diagram">

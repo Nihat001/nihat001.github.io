@@ -1,95 +1,10 @@
-import type { Project, ProjectImage } from '../types/project';
+import type { Project } from '../types/project';
 import transportCover from '../assets/projects/mini-transport-tycoon/gallery/cover.webp';
 import { transportScreens } from './transportScreens';
-import cover from '../assets/projects/viamora/gallery/cover.webp';
-import home from '../assets/projects/viamora/gallery/home.webp';
-import login from '../assets/projects/viamora/gallery/login.webp';
-import account from '../assets/projects/viamora/gallery/create-account.webp';
-import dashboard from '../assets/projects/viamora/gallery/user-dashboard.webp';
-import createTrip from '../assets/projects/viamora/gallery/create-trip.webp';
-import trip from '../assets/projects/viamora/gallery/trip-details.webp';
-import preferences from '../assets/projects/viamora/gallery/preferences.webp';
-import admin from '../assets/projects/viamora/gallery/admin-dashboard.webp';
-
-function viamoraScreen(
-  src: string,
-  title: string,
-  caption: string,
-): ProjectImage {
-  return { src, title, caption, width: 1684, height: 1190 };
-}
+import { viamora } from './viamora';
 
 export const projectCatalog = {
-  viamora: {
-    id: 'viamora',
-    title: 'Viamora',
-    category: 'Bachelor’s thesis',
-    summary:
-      'A trip planner that explains why a place fits your interests and helps you adjust a day’s itinerary when the forecast changes.',
-    context:
-      'I developed Viamora for my Computer Science BSc thesis at Eötvös Loránd University. It brings discovery, scheduling, and replanning into one traveler’s workspace.',
-    technologies: [
-      'React',
-      'FastAPI',
-      'PostgreSQL',
-      'SQLAlchemy',
-      'Alembic',
-      'pytest',
-    ],
-    features: [
-      'Save travel preferences and use them to explore ranked place recommendations.',
-      'Organize stops by day, reorder them, and review routes and weather alongside the itinerary.',
-      'Compare accommodation options, attach a stay to a trip, and ask the planner assistant about the itinerary.',
-    ],
-    architecture:
-      'A React client calls FastAPI routes for trips, itinerary items, preferences, and places. The routes delegate to planning services. SQLAlchemy stores the trip records in PostgreSQL, and Alembic tracks schema changes.',
-    decision:
-      'Replanning has separate preview and apply steps. The service weighs factors such as weather, travel time, and the traveler’s preferred pace, so a change can be reviewed before it modifies the saved itinerary.',
-    repository: 'https://github.com/Nihat001/Viamora',
-    cover,
-    images: [
-      viamoraScreen(
-        home,
-        'Home',
-        'The landing page introduces place discovery, weather-aware planning, and recommendations.',
-      ),
-      viamoraScreen(
-        login,
-        'Login',
-        'Returning travelers sign in with their email and password to access saved trips.',
-      ),
-      viamoraScreen(
-        account,
-        'Create Account',
-        'Registration collects a name, email address, and password.',
-      ),
-      viamoraScreen(
-        dashboard,
-        'User Dashboard',
-        'The trip list links to saved plans, travel preferences, and the new-trip form.',
-      ),
-      viamoraScreen(
-        createTrip,
-        'Create Trip',
-        'A new plan starts with a title, destination, and travel dates.',
-      ),
-      viamoraScreen(
-        trip,
-        'Trip Details',
-        'The planner groups destination, dates, status, and budget in the trip overview.',
-      ),
-      viamoraScreen(
-        preferences,
-        'Preferences',
-        'Travelers set their budget range and interests in a reusable travel profile.',
-      ),
-      viamoraScreen(
-        admin,
-        'Admin Dashboard',
-        'The administrative overview summarizes users, trips, itinerary items, and chat sessions.',
-      ),
-    ],
-  },
+  viamora,
   'mini-transport-tycoon': {
     id: 'mini-transport-tycoon',
     title: 'Mini Transport Tycoon',

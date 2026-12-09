@@ -19,6 +19,12 @@ export const profile: Profile = {
     'I’m pursuing an MSc in Computer Science at the University of Kassel after my BSc at Eötvös Loránd University. My interests span software engineering, backend development, DevOps, and cloud infrastructure.',
 };
 
+export const about = {
+  lead: 'I’m interested in the decisions behind a working system.',
+  detail:
+    'In hotel IT, I saw how everyday work depends on reliable infrastructure. My thesis gave me a chance to design for that kind of uncertainty. What should a travel planner show when a forecast changes or a provider has no data? As a Computer Science MSc student in Kassel, I’m interested in both the backend logic and the DevOps and cloud infrastructure that keep a service running.',
+};
+
 export const education: readonly EducationEntry[] = [
   {
     degree: 'MSc Computer Science',
@@ -123,6 +129,7 @@ export const sections = {
     title: 'Projects',
     displayTitle: 'Selected Work',
   },
+  about: { id: 'about', title: 'About', displayTitle: 'About me' },
   experience: { id: 'experience', title: 'Experience' },
   education: { id: 'education', title: 'Education' },
   skills: { id: 'skills', title: 'Skills', displayTitle: 'Technical Skills' },

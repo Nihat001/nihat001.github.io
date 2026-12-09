@@ -22,6 +22,13 @@ export function ProjectDetail({
         <p className="project-category">{project.category}</p>
         <h2 id={titleId}>{project.title}</h2>
         <p className="case-lead">{project.summary}</p>
+        {project.problem && (
+          <>
+            <h3>The planning problem</h3>
+            <p>{project.problem}</p>
+            <h3>Project context</h3>
+          </>
+        )}
         <p>{project.context}</p>
         <a className="case-repo" href={project.repository}>
           <Github size={17} /> View GitHub repository
@@ -46,6 +53,12 @@ export function ProjectDetail({
         {project.diagram && <ProjectDiagram diagram={project.diagram} />}
         <h3>Engineering decision</h3>
         <p>{project.decision}</p>
+        {project.notes?.map(({ heading, text }) => (
+          <section key={heading}>
+            <h3>{heading}</h3>
+            <p>{text}</p>
+          </section>
+        ))}
       </article>
     </ProjectDialog>
   );

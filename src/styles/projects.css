@@ -257,6 +257,57 @@ html:has(.project-dialog[open]) {
   margin-top: 1.3rem;
   border-top: 1px solid var(--divider);
 }
+.gallery-group,
+.architecture-map figcaption {
+  font: 0.8rem/1.5 var(--mono);
+  color: var(--accent);
+}
+.project-gallery[data-grouped='true'] > figure > img {
+  object-fit: contain;
+  height: clamp(18rem, 55vh, 32rem);
+  background: var(--surface);
+}
+.case-content > section p,
+.architecture-map dd {
+  line-height: 1.65;
+  color: var(--muted);
+}
+.architecture-map {
+  margin-top: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+}
+.architecture-entry {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-block: 0.8rem 1rem;
+  font-weight: 600;
+}
+.architecture-map dl {
+  border-inline-start: 1px solid var(--control-border);
+  margin-inline-start: 0.35rem;
+}
+.architecture-map dl > div {
+  position: relative;
+  padding: 0 0 0.95rem 1.3rem;
+}
+.architecture-map dl > div:last-child {
+  padding-bottom: 0;
+}
+.architecture-map dt::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 0.85rem;
+  border-top: 1px solid var(--control-border);
+}
+.architecture-map dt {
+  font-weight: 600;
+}
 .gallery-bar,
 .gallery-controls {
   display: flex;

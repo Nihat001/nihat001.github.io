@@ -25,6 +25,7 @@ async function digest(file) {
 for await (const source of glob([
   'src/assets/projects/*/gallery/*.webp',
   'src/assets/fonts/**/*.woff2',
+  'src/assets/profile/nihat-masimli.webp',
 ])) {
   media.add(await digest(source));
 }

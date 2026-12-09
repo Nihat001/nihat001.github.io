@@ -4,6 +4,7 @@ import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { useTheme } from './hooks/useTheme';
 import { Contact } from './sections/Contact';
+import { About } from './sections/About';
 import { Education } from './sections/Education';
 import { Hero } from './sections/Hero';
 import { SelectedWork } from './sections/SelectedWork';
@@ -23,6 +24,7 @@ export function App() {
         <Hero theme={theme} />
         <div className="section-list container">
           <SelectedWork onOpen={setSelectedProject} />
+          <About />
           <Experience />
           <Education onOpen={setSelectedProject} />
           <Skills onOpen={setSelectedProject} />

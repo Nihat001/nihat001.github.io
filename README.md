@@ -50,7 +50,11 @@ Edit `src/data/portfolio.ts` to update the profile, professional and academic ba
 
 Case studies live in `src/data/projects.ts`. To add a screenshot, place a reviewed WebP in `src/assets/projects/<project-id>/gallery/`, import it, and add its dimensions, screen title and caption to the project's `images` list. The gallery appears automatically. Cards use the first image as their cover unless a smaller cover is supplied. Aether keeps its illustration while its screenshot list is empty.
 
-Viamora uses one overview page from each of eight PDF captures. The raster exports omit print metadata and mask account and travel details. The original PDFs are ignored by Git and excluded from the build.
+Viamora’s case study lives in `src/data/viamora.ts`. Its source review used [Viamora at d49e3fb](https://github.com/Nihat001/Viamora/tree/d49e3fb62f0b99213e019774ceb142fa8e0c08a7). The active chat provider and default model are defined in the backend chat service and settings. The empty-day interaction is documented by the supplied screenshots.
+
+The 15 reviewed full-resolution WebPs are ordered by category in `src/data/viamoraImages.ts`. The exports flatten identifying account and trip fields, strip metadata and preserve the map attribution. Raw PNG and PDF captures in the Viamora source directory are ignored by Git. Only imported gallery exports are bundled. New entries in `projectCatalog` automatically appear in Selected Work. The first is featured. Optional problem, diagram and case-study notes extend individual projects.
+
+About copy lives in `src/data/portfolio.ts`. To add a portrait, place a reviewed image at `src/assets/profile/nihat-masimli.webp` and rebuild. Without the file, About uses its text-only layout.
 
 Mini Transport Tycoon uses eight full-resolution WebPs, with a separate cropped cover for the project card. Captions and dimensions are in `src/data/transportScreens.ts`.
 

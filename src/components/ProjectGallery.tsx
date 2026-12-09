@@ -36,6 +36,12 @@ export function ProjectGallery({
       move(event.key === 'ArrowLeft' ? -1 : 1);
     }
   }
+  const groups = [...new Set(images.map((item) => item.group))];
+  const option = (item: ProjectImage, i: number) => (
+    <option key={item.src} value={i}>
+      {i + 1} / {images.length} · {item.title}
+    </option>
+  );
   const controls = (
     <div className="gallery-controls">
       <button
@@ -50,11 +56,18 @@ export function ProjectGallery({
         value={index}
         onChange={(event) => setIndex(Number(event.target.value))}
       >
-        {images.map((item, i) => (
-          <option key={item.src} value={i}>
-            {i + 1} / {images.length} · {item.title}
-          </option>
-        ))}
+        {groups.map((group) => {
+          const options = images.map((item, i) =>
+            item.group === group ? option(item, i) : null,
+          );
+          return group ? (
+            <optgroup key={group} label={group}>
+              {options}
+            </optgroup>
+          ) : (
+            options
+          );
+        })}
       </select>
       <button
         className="icon-button"
@@ -68,11 +81,13 @@ export function ProjectGallery({
   return (
     <div
       className="project-gallery"
+      data-grouped={Boolean(image.group)}
       role="region"
       aria-label="Project screenshots"
       onKeyDown={navigate}
     >
       <h3>Screenshots</h3>
+      {image.group && <p className="gallery-group">{image.group}</p>}
       <div className="gallery-bar">
         {controls}
         <button
