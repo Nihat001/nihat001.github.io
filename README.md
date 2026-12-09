@@ -1,6 +1,6 @@
 # Nihat Masimli’s software engineering portfolio
 
-The single-page portfolio introduces Nihat and his professional interests alongside a locally drawn torus knot. Selected Work features three technical case studies with screenshot galleries for Viamora and Mini Transport Tycoon. Contact includes public profile links, email, and a copy-address action.
+The single-page portfolio introduces me and professional interests alongside a locally drawn torus knot. Selected Work features three technical case studies with screenshot galleries for Viamora and Mini Transport Tycoon. Contact includes public profile links, email, and a copy-address action.
 
 ## Local development
 
